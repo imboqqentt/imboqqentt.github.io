@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clínica Dental Bilbao</title>
+<meta name="description" content="Clínica Dental Bilbao, odontología familiar en Curicó. Pide tu hora en línea eligiendo tratamiento y profesional. Urgencias dentales las 24 horas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Plan
+   Tema: odontología familiar en Curicó; pacientes de todas las edades; trabajo principal: pedir hora, y en urgencia, llamar.
+   Color (de su Instagram): marino #1F2C55, pervinca #B8C7E8, porcelana #F4F6FA, grafito #262B38, gris #5B6377.
+   Tipo: Libre Caslon Text para títulos (eco de la serifa de su logo) y Libre Franklin para el texto:
+         la pareja clásica Caslon + Franklin, sobria y muy legible para pacientes de todas las edades.
+   Layout: la agenda es la portada; una franja marina con el teléfono de urgencias en grande es el único gesto fuerte.
+   Sin tarjetas repetidas, sin mayúsculas sostenidas, sin flechas decorativas. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#10172b);
+  --porcelana:light-dark(#f4f6fa,#18213a);
+  --ink:light-dark(#262b38,#e8ebf3);
+  --gris:light-dark(#5b6377,#a7afc4);
+  --marino:#1f2c55;
+  --marino-t:light-dark(#1f2c55,#c9d4ef);
+  --pervinca:#b8c7e8;
+  --linea:light-dark(#dde2ec,#2a3553)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;color:var(--marino-t);margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,58px);line-height:1.04;letter-spacing:-.015em}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1}
+h3{font-size:21px;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(5vw,18px)}
+:focus-visible{outline:3px solid #6f86c4;outline-offset:3px}
+
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.nav{display:flex;align-items:center;gap:20px;min-height:68px}
+.logo{flex:none;display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--marino-t)}
+.logo .lk{display:flex;flex-direction:column;border-left:1.5px solid currentColor;padding-left:11px;line-height:1.05}
+.logo .lk small{font-size:10px;letter-spacing:.14em}
+.logo .lk b{font:700 21px/1.1 "Libre Caslon Text",Georgia,serif;letter-spacing:.05em}
+.logo sup{font-size:8px;font-weight:400}
+.nav nav{display:flex;gap:26px;margin-left:auto}
+.nav nav a{text-decoration:none;padding:10px 0}
+.nav nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.tel{font-weight:700;text-decoration:none;white-space:nowrap;padding:10px 16px;border:1.5px solid var(--marino-t);border-radius:8px;color:var(--marino-t)}
+@media(max-width:820px){.nav nav{display:none}.tel{margin-left:auto}}
+@media(max-width:400px){.nav{gap:10px}.logo{gap:8px}.logo svg{width:22px}.logo .lk{padding-left:8px}.logo .lk b{font-size:18px}.logo .lk small{font-size:9px;letter-spacing:.1em}.tel{padding:9px 11px;font-size:15px}}
+
+.hero{background:var(--porcelana);padding-block:clamp(40px,6vw,84px) clamp(32px,4vw,56px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.hero .intro{padding-top:clamp(0px,3vw,36px)}
+.hero h1 em{font-style:italic}
+.hero .lead{font-size:19px;color:var(--gris);max-width:34ch;margin-top:22px}
+.hero .side{margin-top:34px;display:grid;gap:6px;color:var(--gris);font-size:16px;max-width:40ch}
+.hero .side a{color:var(--marino-t);font-weight:700}
+
+form{background:var(--bg);border:1px solid var(--linea);border-radius:14px;padding:clamp(22px,3vw,32px);display:grid;gap:18px;box-shadow:0 1px 0 var(--linea),0 30px 60px -40px rgba(31,44,85,.55)}
+form h2{font-size:26px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}}
+label,.lbl{display:grid;gap:6px;font-weight:700;font-size:15px}
+select{text-overflow:ellipsis;padding-right:36px}
+select,input,textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--porcelana);border:1px solid var(--linea);border-radius:8px;padding-block:11px;padding-left:13px;min-height:48px;width:100%}
+input,textarea{padding-right:13px}
+textarea{min-height:76px;resize:vertical}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:7px}
+.slot{min-height:44px;border-radius:8px;border:1px solid var(--linea);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;font-variant-numeric:tabular-nums}
+.slot:hover:not(:disabled){border-color:var(--marino-t)}
+.slot[aria-pressed=true]{background:var(--marino);color:#fff;border-color:var(--marino)}
+.slot:disabled{color:var(--gris);opacity:.45;cursor:not-allowed}
+.hint{grid-column:1/-1;font-size:15px;color:var(--gris);font-weight:400}
+.err{color:#b42335;font-size:15px;font-weight:700;min-height:1px}
+.enviar{min-height:52px;border:0;border-radius:8px;background:var(--marino);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.enviar:hover{background:#2a3a6e}
+.nota{font-size:14px;color:var(--gris)}
+
+.urg{background:var(--marino);color:#fff;padding-block:clamp(44px,6vw,80px)}
+.ugrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end}
+@media(max-width:820px){.ugrid{grid-template-columns:minmax(0,1fr)}}
+.urg h2{color:var(--pervinca);font-size:clamp(24px,2.6vw,30px)}
+.urg p{color:#d6def2;margin-top:10px;max-width:46ch}
+.numero{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(28px,9.2vw,92px);line-height:1;color:#fff;text-decoration:none;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:lining-nums}
+.numero:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:10px}
+.urg .acc{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.urg .acc a{color:#fff;font-weight:700;padding:12px 18px;text-align:center;border-radius:8px;border:1.5px solid rgba(255,255,255,.55);text-decoration:none}
+
+.sec{padding-block:clamp(52px,7vw,96px)}
+.sgrid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px 64px}
+@media(max-width:820px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.sgrid > div:first-child p{color:var(--gris);margin-top:14px;max-width:34ch}
+.trat{list-style:none;margin:0;padding:0;border-top:1px solid var(--linea)}
+.trat li{border-bottom:1px solid var(--linea)}
+.trat button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:20px 4px;cursor:pointer}
+.trat button:focus-visible{outline:3px solid #6f86c4;outline-offset:2px}
+.trat h3{grid-column:1}
+.trat p{grid-column:1;color:var(--gris);font-size:16px}
+.trat .pedir{grid-column:2;grid-row:1/3;align-self:center;font-size:15px;font-weight:700;color:var(--marino-t);white-space:nowrap}
+.trat button:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+@media(max-width:520px){.trat button{grid-template-columns:minmax(0,1fr)}.trat .pedir{grid-column:1;grid-row:auto;margin-top:6px}}
+
+.equipo{background:var(--porcelana)}
+.pros{display:flex;flex-wrap:wrap;gap:28px 56px;margin-top:8px}
+.pro{display:flex;gap:16px;align-items:center;max-width:380px}
+.foto{flex:none;width:76px;height:76px;border-radius:50%;background:var(--pervinca);display:grid;place-items:center;font-family:"Libre Caslon Text",Georgia,serif;font-size:26px;color:var(--marino)}
+.foto.vacia{background:none;border:1.5px dashed var(--gris);color:var(--gris)}
+.pro p{color:var(--gris);font-size:16px;margin-top:2px}
+
+.lgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 64px;align-items:center}
+@media(max-width:820px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+.mapa{position:relative;aspect-ratio:5/3.4;border-radius:14px;overflow:hidden;background:var(--porcelana)}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.datos{display:grid;gap:22px;margin:22px 0 0}
+.datos dt{font-size:15px;color:var(--gris)}
+.datos dd{margin:2px 0 0;font-size:19px}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px}
+.links a{font-weight:700;color:var(--marino-t);text-underline-offset:5px}
+
+footer{border-top:1px solid var(--linea);padding-block:26px;font-size:15px;color:var(--gris)}
+footer .wrap{display:flex;gap:10px 32px;flex-wrap:wrap;justify-content:space-between}
+
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.45)}
+.wa svg{width:29px;height:29px}
+
+dialog{border:0;border-radius:14px;padding:0;max-width:430px;width:calc(100% - 32px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(16,23,43,.6)}
+.dh{background:#075e54;color:#fff;padding:14px 18px;font-weight:700}
+.db{background:light-dark(#e9e2d8,#0d1418);padding:18px}
+.burbuja{background:light-dark(#d9fdd3,#005c4b);color:light-dark(#111,#e9edef);border-radius:10px 0 10px 10px;padding:12px 14px;white-space:pre-wrap;font-size:15px;margin-left:10%}
+.df{padding:16px 18px;display:grid;gap:12px}
+.df p{font-size:15px;color:var(--gris)}
+
+@media(prefers-reduced-motion:no-preference){
+  form{animation:entra .6s .1s both cubic-bezier(.2,.7,.2,1)}
+  @keyframes entra{from{opacity:0;transform:translateY(14px)}}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#inicio" aria-label="Clínica Dental Bilbao, inicio">
+      <svg width="28" height="36" viewBox="0 0 30 38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M15 6C11 3 3 3.5 3 11c0 5 2 8 3 13 1 6 2 11 4.5 11 3 0 2.5-8 4.5-10.5C17 27 16.5 35 19.5 35 22 35 23 30 24 24c1-5 3-8 3-13 0-7.5-8-8-12-5z"/><path d="M7 10c.5-3 3-4.5 6-4"/></svg>
+      <span class="lk"><small>CLÍNICA DENTAL</small><b>BILBAO<sup>®</sup></b></span>
+    </a>
+    <nav aria-label="Secciones">
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#llegar">Cómo llegar</a>
+    </nav>
+    <a class="tel" href="tel:+56920299944">Urgencias 24 h</a>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap hgrid">
+    <div class="intro">
+      <h1>Pide tu hora al dentista sin llamar ni esperar respuesta</h1>
+      <p class="lead">Odontología familiar en el centro de Curicó. Elige el tratamiento, el profesional y la hora; te confirmamos por WhatsApp.</p>
+      <div class="side">
+        <p>Edificio Montt, Manuel Montt 357, oficinas 718 y 719.</p>
+        <p>Atendemos de 9:00 a 19:00, con horario flexible.</p>
+        <p>¿Tienes dolor fuerte ahora? <a href="#urgencias">Mira cómo atendemos urgencias</a>.</p>
+      </div>
+    </div>
+
+    <form id="f" novalidate aria-labelledby="ftit">
+      <h2 id="ftit">Pedir hora</h2>
+      <label>Tratamiento<select id="fEsp"></select></label>
+      <label>Profesional<select id="fPro"></select></label>
+      <label>Día<input type="date" id="fDia"></label>
+      <div class="lbl">Hora
+        <div class="slots" id="slots"><p class="hint">Elige un día y aquí aparecen las horas libres.</p></div>
+      </div>
+      <div class="row2">
+        <label>Nombre<input id="fNom" autocomplete="name"></label>
+        <label>Teléfono<input id="fTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="9 1234 5678"></label>
+      </div>
+      <label>¿Qué te pasa? (opcional)<textarea id="fMot" placeholder="Por ejemplo: control anual o dolor de muela"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="enviar" type="submit">Enviar solicitud por WhatsApp</button>
+      <p class="nota">La clínica te responde para confirmar la hora.</p>
+    </form>
+  </div>
+</section>
+
+<section class="urg" id="urgencias">
+  <div class="wrap ugrid">
+    <div>
+      <h2>¿Dolor fuerte, un golpe o la cara hinchada?</h2>
+      <p>No esperes la agenda. Atendemos urgencias dentales las 24 horas, todos los días. Llama y te decimos cuándo venir.</p>
+    </div>
+    <a class="numero" href="tel:+56920299944">+56 9 2029 9944</a>
+    <div class="acc">
+      <a href="tel:+56920299944">Llamar ahora</a>
+      <a href="https://wa.me/56920299944">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tratamientos">
+  <div class="wrap sgrid">
+    <div>
+      <h2>Tratamientos</h2>
+      <p>Toca un tratamiento y queda marcado en el formulario para pedir tu hora.</p>
+    </div>
+    <ul class="trat" id="trat"></ul>
+  </div>
+</section>
+
+<section class="sec equipo" id="equipo">
+  <div class="wrap">
+    <h2 style="margin-bottom:28px">Quién te atiende</h2>
+    <div class="pros">
+      <div class="pro"><div class="foto" aria-hidden="true">MC</div><div><h3>Dr. Mauricio Chamorro Uribe</h3><p>Cirujano dentista. Rehabilitación oral, prótesis y resinas estéticas.</p></div></div>
+      <div class="pro"><div class="foto vacia" aria-hidden="true">+</div><div><h3>Resto del equipo</h3><p>Aquí va cada profesional con su foto y lo que atiende.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="llegar">
+  <div class="wrap lgrid">
+    <div class="mapa"><iframe title="Mapa: Manuel Montt 357, Curicó" src="https://www.google.com/maps?q=Manuel+Montt+357,+Curic%C3%B3,+Chile&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <div>
+      <h2>Cómo llegar</h2>
+      <dl class="datos">
+        <div><dt>Dirección</dt><dd>Manuel Montt 357, Edificio Montt, oficinas 718 y 719, Curicó</dd></div>
+        <div><dt>Horario</dt><dd>9:00 a 19:00, flexible. Urgencias las 24 horas.</dd></div>
+        <div><dt>Teléfono y WhatsApp</dt><dd>+56 9 2029 9944</dd></div>
+      </dl>
+      <div class="links">
+        <a href="https://www.google.com/maps/search/?api=1&query=Manuel+Montt+357+Curic%C3%B3">Abrir en Google Maps</a>
+        <a href="https://www.instagram.com/bilbaoclinicadental/">Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Clínica Dental Bilbao®, odontología familiar en Curicó</span>
+    <span>Página de muestra hecha por Daniel Hormazábal, <a href="https://imboqqentt.github.io">imboqqentt.github.io</a></span>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/56920299944" aria-label="Escribir por WhatsApp a la clínica">
+  <svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>
+</a>
+
+<dialog id="dlg" aria-labelledby="dh">
+  <div class="dh" id="dh">Clínica Dental Bilbao</div>
+  <div class="db"><div class="burbuja" id="msg"></div></div>
+  <div class="df">
+    <p>Así le llega tu solicitud a la clínica. En la versión final, este botón abre el WhatsApp de la clínica con el mensaje listo para enviar.</p>
+    <button class="enviar" type="button" id="dlgClose">Cerrar</button>
+  </div>
+</dialog>
+
+<script>
+{
+  /* MODO_MUESTRA: true muestra el mensaje en pantalla (para que la clínica pruebe sin recibir solicitudes).
+     false abre el WhatsApp de la clínica con el mensaje listo (versión final). */
+  const MODO_MUESTRA = true;
+  const WHATSAPP = "56920299944";
+  const CUALQUIERA = "Quien esté disponible";
+  const DR = "Dr. Mauricio Chamorro";
+  const trat = [
+    {n:"Control y odontología general", c:"Control general", d:"Revisión, diagnóstico, tapaduras y extracciones simples.", p:[DR]},
+    {n:"Limpieza y prevención", c:"Limpieza y prevención", d:"Destartraje, pulido y sellantes. Para niños y adultos.", p:[]},
+    {n:"Rehabilitación oral y prótesis", c:"Prótesis", d:"Para recuperar piezas perdidas, con prótesis fijas o removibles.", p:[DR]},
+    {n:"Estética y carillas", c:"Estética y carillas", d:"Carillas, resinas estéticas y diseño de sonrisa.", p:[DR]},
+    {n:"Resinas del color del diente", c:"Resinas estéticas", d:"Restauraciones que no se notan, sin metal.", p:[DR]}
+  ];
+  const $ = s => document.querySelector(s);
+  const fEsp=$("#fEsp"), fPro=$("#fPro"), fDia=$("#fDia"), slots=$("#slots");
+
+  $("#trat").innerHTML = trat.map((t,k)=>`<li><button type="button" data-k="${k}"><h3>${t.n}</h3><p>${t.d}</p><span class="pedir">Pedir hora</span></button></li>`).join("");
+  fEsp.innerHTML = trat.map((t,k)=>`<option value="${k}">${t.c}</option>`).join("");
+  const llenarPro = () => { fPro.innerHTML = [CUALQUIERA,...trat[fEsp.value].p].map(p=>`<option>${p}</option>`).join(""); };
+  fEsp.addEventListener("change", llenarPro); llenarPro();
+
+  $("#trat").addEventListener("click", ev => {
+    const b = ev.target.closest("button[data-k]"); if(!b) return;
+    fEsp.value = b.dataset.k; llenarPro();
+    $("#f").scrollIntoView({behavior:"smooth", block:"start"});
+    setTimeout(()=>fDia.focus({preventScroll:true}), 450);
+  });
+
+  const pad = n => String(n).padStart(2,"0");
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const hoy = new Date(); fDia.min = iso(hoy);
+  const max = new Date(); max.setDate(max.getDate()+60); fDia.max = iso(max);
+  let hora = "";
+
+  const pintarHoras = () => {
+    hora = "";
+    if(!fDia.value){ slots.innerHTML='<p class="hint">Elige un día y aquí aparecen las horas libres.</p>'; return; }
+    const d = new Date(fDia.value+"T12:00"), dow = d.getDay();
+    if(dow===0){ slots.innerHTML='<p class="hint">Los domingos solo atendemos urgencias. Elige otro día o llama al +56 9 2029 9944.</p>'; return; }
+    const fin = dow===6 ? 13 : 19, out = [];
+    for(let h=9; h<fin; h++) for(const m of [0,30]){
+      const t = `${pad(h)}:${pad(m)}`;
+      const pasada = fDia.value===iso(hoy) && (h*60+m) <= hoy.getHours()*60+hoy.getMinutes();
+      const tomada = ((d.getDate()*7 + h*3 + m) % 5) === 0; /* horas ocupadas de ejemplo */
+      out.push(`<button type="button" class="slot" aria-pressed="false" ${pasada||tomada?'disabled aria-label="'+t+', ocupada"':''}>${t}</button>`);
+    }
+    slots.innerHTML = out.join("");
+  };
+  fDia.addEventListener("change", pintarHoras);
+  slots.addEventListener("click", ev => {
+    const b = ev.target.closest(".slot"); if(!b || b.disabled) return;
+    slots.querySelectorAll(".slot").forEach(x=>x.setAttribute("aria-pressed","false"));
+    b.setAttribute("aria-pressed","true"); hora = b.textContent;
+  });
+
+  const fecha = v => new Date(v+"T12:00").toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"});
+
+  $("#f").addEventListener("submit", ev => {
+    ev.preventDefault();
+    const nom=$("#fNom").value.trim(), tel=$("#fTel").value.trim(), mot=$("#fMot").value.trim(), err=$("#err");
+    if(!fDia.value){ err.textContent="Falta elegir el día."; fDia.focus(); return; }
+    if(!hora){ err.textContent="Falta elegir la hora."; slots.querySelector(".slot:not(:disabled)")?.focus(); return; }
+    if(nom.length<3){ err.textContent="Falta tu nombre."; $("#fNom").focus(); return; }
+    if(tel.replace(/\D/g,"").length<8){ err.textContent="Revisa el teléfono: debe tener al menos 8 dígitos."; $("#fTel").focus(); return; }
+    err.textContent="";
+    const txt = `Hola, Clínica Dental Bilbao. Quiero pedir una hora:\n\nTratamiento: ${trat[fEsp.value].n}\nProfesional: ${fPro.value}\nDía: ${fecha(fDia.value)}\nHora: ${hora}\nNombre: ${nom}\nTeléfono: ${tel}` + (mot?`\nMotivo: ${mot}`:"") + `\n\n(Enviado desde la página web)`;
+    if(!MODO_MUESTRA){ location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`; return; }
+    $("#msg").textContent = txt;
+    const dlg=$("#dlg"); dlg.showModal ? dlg.showModal() : dlg.setAttribute("open","");
+  });
+  $("#dlgClose").addEventListener("click", ()=>{ const dlg=$("#dlg"); dlg.close ? dlg.close() : dlg.removeAttribute("open"); });
+}
+</script>
+</body>
+</html>
